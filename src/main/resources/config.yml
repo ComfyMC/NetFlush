@@ -1,0 +1,11 @@
+# NetFlush holds the flushes of each player connection and sends everything queued on the network thread in
+# one write, instead of one write (and one TCP packet) per game packet. No tick of delay is added.
+# Both options go straight to Netty's FlushConsolidationHandler. Changes need a restart.
+
+# How many flushes may be held back before one is forced through. Only a safety cap: in practice the queue
+# is written as soon as the network thread runs out of work.
+explicit-flush-after-flushes: 256
+
+# Also hold flushes that happen outside a read. Game packets are written by the tick threads, not while
+# reading, so with false the plugin does almost nothing.
+consolidate-when-no-read-in-progress: true
